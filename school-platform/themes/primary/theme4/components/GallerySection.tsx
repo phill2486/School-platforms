@@ -1,0 +1,59 @@
+import { getGalleryData, normalizeGalleryData } from "@/lib/db/fetch-school-data";
+
+/**
+ * Primary Theme 4 - Gallery Section
+ * 
+ * PHASE 2 REFACTOR: Database Integration
+ * 
+ * Fetches gallery from database with fallback to static data.
+ * Normalizes gallery data to handle both formats.
+ * Renders gallery in a grid layout.
+ */
+export default async function GallerySection({ school }: { school: any }) {
+  // Fetch gallery from database with fallback to static data
+  const galleryData = await getGalleryData(school.id);
+  
+  // Normalize gallery to handle both database and static formats
+  const gallery = normalizeGalleryData(galleryData);
+
+  return (
+    <section id="gallery" className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-orange-50 to-red-50">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-6xl font-black text-gray-900 mb-6">
+            School Gallery
+          </h2>
+          <div className="flex justify-center space-x-2">
+            <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
+            <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+            <div className="w-3 h-3 bg-pink-500 rounded-full"></div>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+          {gallery.map((item: any, index: number) => (
+            <div 
+              key={index}
+              className="group relative aspect-square rounded-[2rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all"
+              style={{
+                background: index % 3 === 0 ? 'linear-gradient(135deg, #f97316 0%, #ef4444 100%)' :
+                           index % 3 === 1 ? 'linear-gradient(135deg, #ec4899 0%, #f43f5e 100%)' :
+                           'linear-gradient(135deg, #eab308 0%, #f59e0b 100%)'
+              }}
+            >
+              <div className="absolute inset-0 flex items-center justify-center">
+                <svg className="w-24 h-24 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex items-end p-6">
+                <p className="text-white font-black text-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                  {item.caption}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

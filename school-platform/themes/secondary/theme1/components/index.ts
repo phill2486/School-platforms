@@ -1,0 +1,10 @@
+export { default as Layout } from "./Layout";
+export { default as Navbar } from "./Navbar";
+export { default as Footer } from "./Footer";
+export { default as HeroSection } from "./HeroSection";
+export { default as AboutSection } from "./AboutSection";
+export { default as DepartmentsSection } from "./DepartmentsSection";
+export { default as AdmissionsSection } from "./AdmissionsSection";
+export { default as NewsSection } from "./NewsSection";
+export { default as GallerySection } from "./GallerySection";
+export { default as ContactSection } from "./ContactSection";
