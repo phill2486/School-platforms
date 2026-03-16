@@ -17,7 +17,7 @@ export default async function GallerySection({ school }: { school: any }) {
   const gallery = normalizeGalleryData(galleryData);
 
   // Normalize school colors (handle both formats)
-  const primaryColor = school.primary_color || school.primaryColor;
+  const primaryColor = school.primary_color || school.primary_color;
 
   if (!gallery || gallery.length === 0) {
     return null;

@@ -1,7 +1,6 @@
-import { schools, School } from "../../../data/schools";
 import { notFound } from "next/navigation";
-
-type SchoolKey = keyof typeof schools;
+import { SchoolRepository } from "@/lib/db/repositories";
+import type { School } from "@/lib/db/validation";
 
 interface ThemeComponents {
   Layout: React.ComponentType<{ school: School; children: React.ReactNode }>;
@@ -24,7 +23,7 @@ export default async function NewsPage({
   params: Promise<{ School: string }> 
 }) {
   const { School: schoolId } = await params;
-  const school = schools[schoolId as SchoolKey];
+  const school = await SchoolRepository.getById(schoolId);
 
   if (!school) {
     notFound();
@@ -32,7 +31,7 @@ export default async function NewsPage({
 
   try {
     const ThemeModule = await import(
-      `../../../themes/${school.type}/${school.theme}/components/Layout`
+      `../../../themes/${school.type}/${school.theme_id}/components/Layout`
     ) as { default: ThemeComponents["Layout"] };
     
     const Layout = ThemeModule.default;
@@ -41,7 +40,7 @@ export default async function NewsPage({
     if (school.type === "secondary") {
       try {
         const NewsModule = await import(
-          `../../../themes/${school.type}/${school.theme}/components/NewsSection`
+          `../../../themes/${school.type}/${school.theme_id}/components/NewsSection`
         ) as { default: ThemeComponents["NewsSection"] };
         
         const NewsSection = NewsModule.default;
@@ -58,7 +57,7 @@ export default async function NewsPage({
 
     // Fallback to EventsSection for nursery/primary or if NewsSection missing
     const EventsModule = await import(
-      `../../../themes/${school.type}/${school.theme}/components/EventsSection`
+      `../../../themes/${school.type}/${school.theme_id}/components/EventsSection`
     ) as { default: ThemeComponents["EventsSection"] };
     
     const EventsSection = EventsModule.default;

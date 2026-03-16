@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { School } from "../../../../data/schools";
+import type { School } from "@/lib/db/validation";
 
 export default function HeroSection({ school }: { school: School }) {
   return (
@@ -21,7 +21,7 @@ export default function HeroSection({ school }: { school: School }) {
           <Link 
             href={`/${school.id}/admissions`}
             className="inline-block px-8 py-4 text-white rounded-lg font-semibold hover:shadow-xl transition"
-            style={{ backgroundColor: school.primaryColor }}
+            style={{ backgroundColor: school.primary_color }}
           >
             Apply for Admission
           </Link>
@@ -29,7 +29,7 @@ export default function HeroSection({ school }: { school: School }) {
         <div className="relative">
           <div 
             className="w-full h-96 rounded-2xl shadow-2xl"
-            style={{ backgroundColor: school.primaryColor }}
+            style={{ backgroundColor: school.primary_color }}
           ></div>
         </div>
       </div>

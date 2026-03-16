@@ -3,18 +3,23 @@
  * 
  * PHASE 2 REFACTOR: Database Integration
  * 
- * Uses getEventsData for news data (news uses events data).
- * Supports both database and static data sources with normalization.
+ * Receives events data as a separate prop.
+ * Renders news using events data.
  */
 
-import { getEventsData, normalizeEventData } from "../../../../lib/db/fetch-school-data";
+import type { Event } from "@/lib/db/validation";
+import { normalizeEventData } from "../../../../lib/db/fetch-school-data";
 
-export default async function NewsSection({ school }: { school: any }) {
-  // Fetch events from database with fallback to static data
-  const eventsData = await getEventsData(school.id);
-  
-  // Use fetched data or fallback to school.events
-  const events = eventsData.length > 0 ? eventsData : (school.events || []);
+interface NewsEventsSectionProps {
+  school: {
+    id: string;
+    primaryColor?: string;
+    primary_color?: string;
+  };
+  events: Event[];
+}
+
+export default function NewsSection({ school, events }: NewsEventsSectionProps) {
 
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-indigo-50">
@@ -32,7 +37,7 @@ export default async function NewsSection({ school }: { school: any }) {
           ></div>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
-          {events.map((event, index) => {
+          {events.map((event: Event, index: number) => {
             const normalizedEvent = normalizeEventData(event);
             return (
               <div 

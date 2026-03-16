@@ -1,15 +1,25 @@
-import { getGalleryData, normalizeGalleryData } from "@/lib/db/fetch-school-data";
+interface GalleryItem {
+  url: string;
+  caption: string;
+}
+
+interface GallerySectionProps {
+  school: {
+    id: string;
+    primary_color: string;
+  };
+  gallery: GalleryItem[];
+}
 
 /**
  * Primary Theme 5 - Gallery Section
  * 
  * PHASE 2 REFACTOR: Database Integration
  * 
- * Fetches gallery from database with fallback to static data.
- * Normalizes gallery data to handle both formats.
+ * Receives gallery data as a separate prop.
  * Renders gallery in a grid layout.
  */
-export default async function GallerySection({ school }: { school: any }) {
+export default function GallerySection({ school, gallery }: GallerySectionProps) {
   return (
     <section id="gallery" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -24,7 +34,7 @@ export default async function GallerySection({ school }: { school: any }) {
           </h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-          {school.gallery.map((item, index) => (
+          {gallery.map((item: GalleryItem, index: number) => (
             <div 
               key={index}
               className="group relative aspect-square bg-white/60 backdrop-blur-sm rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all"

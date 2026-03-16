@@ -1,147 +1,94 @@
 /**
  * School Data Fetching Utility
  * 
- * PHASE 2: Database Integration
+ * Database-Only Integration
  * 
- * Provides unified data fetching with fallback logic:
- * 1. Try to fetch from database
- * 2. If database fails, fall back to static data
- * 3. Combine database and static data seamlessly
- * 
- * This utility ensures the application continues to work
- * even if the database is temporarily unavailable.
+ * Provides unified data fetching from database.
+ * Database is the single source of truth.
+ * All errors are properly logged and thrown.
  */
 
 import { SchoolRepository, ProgramRepository, EventRepository, GalleryRepository } from "./repositories";
-import { schools } from "@/data/schools";
 import type { School as DBSchool, Program, Event, Gallery } from "./validation";
 
-type SchoolKey = keyof typeof schools;
-
 /**
- * Get school by ID with fallback to static data
+ * Get school by ID from database only
  */
-export async function getSchoolData(schoolId: string): Promise<DBSchool | typeof schools[SchoolKey] | null> {
+export async function getSchoolData(schoolId: string): Promise<DBSchool | null> {
   try {
-    // Try database first
     const dbSchool = await SchoolRepository.getById(schoolId);
-    if (dbSchool) {
-      return dbSchool;
-    }
+    return dbSchool;
   } catch (error) {
-    console.warn(`Database error fetching school ${schoolId}:`, error);
+    console.error(`Database error fetching school ${schoolId}:`, error);
+    throw error;
   }
-
-  // Fall back to static data
-  const staticSchool = schools[schoolId as SchoolKey];
-  return staticSchool || null;
 }
 
 /**
- * Get programs for a school with fallback to static data
+ * Get programs for a school from database only
  */
-export async function getProgramsData(schoolId: string): Promise<Program[] | any[]> {
+export async function getProgramsData(schoolId: string): Promise<Program[]> {
   try {
-    // Try database first
     const dbPrograms = await ProgramRepository.getBySchoolId(schoolId);
-    if (dbPrograms && dbPrograms.length > 0) {
-      return dbPrograms;
-    }
+    return dbPrograms || [];
   } catch (error) {
-    console.warn(`Database error fetching programs for ${schoolId}:`, error);
+    console.error(`Database error fetching programs for school ${schoolId}:`, error);
+    throw error;
   }
-
-  // Fall back to static data
-  const staticSchool = schools[schoolId as SchoolKey];
-  return staticSchool?.programs || [];
 }
 
 /**
- * Get events for a school with fallback to static data
+ * Get events for a school from database only
  */
-export async function getEventsData(schoolId: string): Promise<Event[] | any[]> {
+export async function getEventsData(schoolId: string): Promise<Event[]> {
   try {
-    // Try database first
     const dbEvents = await EventRepository.getBySchoolId(schoolId);
-    if (dbEvents && dbEvents.length > 0) {
-      return dbEvents;
-    }
+    return dbEvents || [];
   } catch (error) {
-    console.warn(`Database error fetching events for ${schoolId}:`, error);
+    console.error(`Database error fetching events for school ${schoolId}:`, error);
+    throw error;
   }
-
-  // Fall back to static data
-  const staticSchool = schools[schoolId as SchoolKey];
-  return staticSchool?.events || [];
 }
 
 /**
- * Get gallery for a school with fallback to static data
+ * Get gallery for a school from database only
  */
-export async function getGalleryData(schoolId: string): Promise<Gallery | any | null> {
+export async function getGalleryData(schoolId: string): Promise<Gallery | null> {
   try {
-    // Try database first
     const dbGallery = await GalleryRepository.getBySchoolId(schoolId);
-    if (dbGallery) {
-      return dbGallery;
-    }
+    return dbGallery;
   } catch (error) {
-    console.warn(`Database error fetching gallery for ${schoolId}:`, error);
+    console.error(`Database error fetching gallery for school ${schoolId}:`, error);
+    throw error;
   }
-
-  // Fall back to static data
-  const staticSchool = schools[schoolId as SchoolKey];
-  if (staticSchool?.gallery) {
-    // Convert static gallery format to database format
-    return {
-      id: `gal_${schoolId}`,
-      school_id: schoolId,
-      title: "School Gallery",
-      images: staticSchool.gallery.map(g => g.url),
-      captions: staticSchool.gallery.map(g => g.caption),
-      order: 0,
-    };
-  }
-
-  return null;
 }
 
 /**
- * Get all schools with fallback to static data
+ * Get all schools from database only
  */
-export async function getAllSchoolsData(): Promise<(DBSchool | typeof schools[SchoolKey])[]> {
+export async function getAllSchoolsData(): Promise<DBSchool[]> {
   try {
-    // Try database first
     const dbSchools = await SchoolRepository.getAll();
-    if (dbSchools && dbSchools.length > 0) {
-      return dbSchools;
-    }
+    return dbSchools || [];
   } catch (error) {
-    console.warn("Database error fetching all schools:", error);
+    console.error("Database error fetching all schools:", error);
+    throw error;
   }
-
-  // Fall back to static data
-  return Object.values(schools);
 }
 
 /**
- * Get schools by type with fallback to static data
+ * Get schools by type from database only
  */
 export async function getSchoolsByTypeData(
   type: "nursery" | "primary" | "secondary"
-): Promise<(DBSchool | typeof schools[SchoolKey])[]> {
+): Promise<DBSchool[]> {
   try {
-    // Try database first
     const dbSchools = await SchoolRepository.getByType(type);
-    if (dbSchools && dbSchools.length > 0) {
-      return dbSchools;
-    }
+    return dbSchools || [];
   } catch (error) {
-    console.warn(`Database error fetching ${type} schools:`, error);
+    console.error(`Database error fetching ${type} schools:`, error);
+    throw error;
   }
-
-  // Fall back to static data
-  return Object.values(schools).filter(s => s.type === type);
 }
 
 /**

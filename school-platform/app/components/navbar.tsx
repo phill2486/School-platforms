@@ -1,4 +1,4 @@
-import { School } from "../../data/schools";
+import type { School } from "@/lib/db/validation";
 
 export default function Navbar({ school }: { school: School }) {
   return (
@@ -8,7 +8,7 @@ export default function Navbar({ school }: { school: School }) {
           <div className="flex items-center space-x-3">
             <div 
               className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl"
-              style={{ backgroundColor: school.primaryColor }}
+              style={{ backgroundColor: school.primary_color }}
             >
               {school.name.charAt(0)}
             </div>

@@ -1,24 +1,22 @@
-import { getProgramsData, normalizeProgramData } from "@/lib/db/fetch-school-data";
+import type { Program } from "@/lib/db/validation";
+
+interface ProgramsSectionProps {
+  school: {
+    id: string;
+    primary_color: string;
+  };
+  programs: Program[];
+}
 
 /**
  * Primary Theme 5 - Programs Section
  * 
  * PHASE 2 REFACTOR: Database Integration
  * 
- * Fetches programs from database with fallback to static data.
- * Normalizes program data to handle both formats.
+ * Receives programs data as a separate prop.
  * Renders programs in a grid layout.
  */
-export default async function ProgramsSection({ school }: { school: any }) {
-  // Fetch programs from database with fallback to static data
-  const programsData = await getProgramsData(school.id);
-  
-  // Normalize programs to handle both database and static formats
-  const programs = programsData.map(normalizeProgramData);
-
-  // Normalize school colors (handle both formats)
-  const primaryColor = school.primary_color || school.primaryColor;
-
+export default function ProgramsSection({ school, programs }: ProgramsSectionProps) {
   return (
     <section id="programs" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -33,14 +31,14 @@ export default async function ProgramsSection({ school }: { school: any }) {
           </h2>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {programs.map((program: any, index: number) => (
+          {programs.map((program: Program, index: number) => (
             <div 
               key={index}
               className="group bg-white/60 backdrop-blur-sm p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all"
             >
               <div 
                 className="w-16 h-16 rounded-2xl mb-6 flex items-center justify-center text-white text-2xl font-bold shadow-lg group-hover:scale-110 transition-transform"
-                style={{ backgroundColor: primaryColor }}
+                style={{ backgroundColor: school.primary_color }}
               >
                 {index + 1}
               </div>

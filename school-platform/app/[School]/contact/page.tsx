@@ -1,7 +1,6 @@
-import { schools, School } from "../../../data/schools";
 import { notFound } from "next/navigation";
-
-type SchoolKey = keyof typeof schools;
+import { SchoolRepository } from "@/lib/db/repositories";
+import type { School } from "@/lib/db/validation";
 
 interface ThemeComponents {
   Layout: React.ComponentType<{ school: School; children: React.ReactNode }>;
@@ -14,7 +13,7 @@ export default async function ContactPage({
   params: Promise<{ School: string }> 
 }) {
   const { School: schoolId } = await params;
-  const school = schools[schoolId as SchoolKey];
+  const school = await SchoolRepository.getById(schoolId);
 
   if (!school) {
     notFound();
@@ -22,11 +21,11 @@ export default async function ContactPage({
 
   try {
     const ThemeModule = await import(
-      `../../../themes/${school.type}/${school.theme}/components/Layout`
+      `../../../themes/${school.type}/${school.theme_id}/components/Layout`
     ) as { default: ThemeComponents["Layout"] };
     
     const ContactModule = await import(
-      `../../../themes/${school.type}/${school.theme}/components/ContactSection`
+      `../../../themes/${school.type}/${school.theme_id}/components/ContactSection`
     ) as { default: ThemeComponents["ContactSection"] };
     
     const Layout = ThemeModule.default;

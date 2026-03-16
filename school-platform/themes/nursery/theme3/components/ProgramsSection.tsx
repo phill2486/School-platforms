@@ -17,7 +17,7 @@ export default async function ProgramsSection({ school }: { school: any }) {
   const programs = programsData.map(normalizeProgramData);
 
   // Normalize school colors (handle both formats)
-  const primaryColor = school.primary_color || school.primaryColor;
+  const primaryColor = school.primary_color || school.primary_color;
 
   return (
     <section id="programs" className="py-20 px-4 sm:px-6 lg:px-8 bg-purple-50">

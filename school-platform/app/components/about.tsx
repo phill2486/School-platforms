@@ -1,4 +1,4 @@
-import { School } from "../../data/schools";
+import type { School } from "@/lib/db/validation";
 
 export default function About({ school }: { school: School }) {
   return (
@@ -10,7 +10,7 @@ export default function About({ school }: { school: School }) {
           </h2>
           <div 
             className="w-24 h-1 mx-auto rounded-full"
-            style={{ backgroundColor: school.primaryColor }}
+            style={{ backgroundColor: school.primary_color }}
           ></div>
         </div>
         <p className="text-lg md:text-xl text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">

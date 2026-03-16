@@ -1,20 +1,25 @@
-import { getGalleryData, normalizeGalleryData } from "@/lib/db/fetch-school-data";
+interface GalleryItem {
+  url: string;
+  caption: string;
+}
+
+interface GallerySectionProps {
+  school: {
+    id: string;
+    primary_color: string;
+  };
+  gallery: GalleryItem[];
+}
 
 /**
  * Primary Theme 3 - Gallery Section
  * 
  * PHASE 2 REFACTOR: Database Integration
  * 
- * Fetches gallery from database with fallback to static data.
- * Normalizes gallery data to handle both formats.
+ * Receives gallery data as a separate prop.
  * Renders gallery in a grid layout.
  */
-export default async function GallerySection({ school }: { school: any }) {
-  // Fetch gallery from database with fallback to static data
-  const galleryData = await getGalleryData(school.id);
-  
-  // Normalize gallery to handle both database and static formats
-  const gallery = normalizeGalleryData(galleryData);
+export default function GallerySection({ school, gallery }: GallerySectionProps) {
 
   return (
     <section id="gallery" className="py-20 px-4 sm:px-6 lg:px-8 bg-purple-50">
@@ -28,11 +33,11 @@ export default async function GallerySection({ school }: { school: any }) {
           </h2>
           <div 
             className="w-24 h-1 mx-auto rounded-full"
-            style={{ backgroundColor: school.primaryColor }}
+            style={{ backgroundColor: school.primary_color }}
           ></div>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {gallery.map((item: any, index: number) => (
+          {gallery.map((item: GalleryItem, index: number) => (
             <div 
               key={index}
               className="group relative aspect-square bg-gradient-to-br from-purple-200 to-pink-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all"

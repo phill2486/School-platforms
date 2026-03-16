@@ -1,7 +1,6 @@
-import { schools, School } from "../../../data/schools";
 import { notFound } from "next/navigation";
-
-type SchoolKey = keyof typeof schools;
+import { SchoolRepository } from "@/lib/db/repositories";
+import type { School } from "@/lib/db/validation";
 
 interface ThemeComponents {
   Layout: React.ComponentType<{ school: School; children: React.ReactNode }>;
@@ -21,7 +20,7 @@ export default async function AdmissionsPage({
   params: Promise<{ School: string }> 
 }) {
   const { School: schoolId } = await params;
-  const school = schools[schoolId as SchoolKey];
+  const school = await SchoolRepository.getById(schoolId);
 
   if (!school) {
     notFound();
@@ -29,7 +28,7 @@ export default async function AdmissionsPage({
 
   try {
     const ThemeModule = await import(
-      `../../../themes/${school.type}/${school.theme}/components/Layout`
+      `../../../themes/${school.type}/${school.theme_id}/components/Layout`
     ) as { default: ThemeComponents["Layout"] };
     
     const Layout = ThemeModule.default;
@@ -37,7 +36,7 @@ export default async function AdmissionsPage({
     // Try to load AdmissionsSection (primarily for secondary schools)
     try {
       const AdmissionsModule = await import(
-        `../../../themes/${school.type}/${school.theme}/components/AdmissionsSection`
+        `../../../themes/${school.type}/${school.theme_id}/components/AdmissionsSection`
       ) as { default: ThemeComponents["AdmissionsSection"] };
       
       const AdmissionsSection = AdmissionsModule.default;
@@ -62,9 +61,9 @@ export default async function AdmissionsPage({
               <div className="bg-gray-50 rounded-2xl p-8 shadow-lg">
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Contact Admissions</h3>
                 <div className="space-y-3 text-lg text-gray-700">
-                  <p>📧 {school.contact.email}</p>
-                  <p>📞 {school.contact.phone}</p>
-                  <p>📍 {school.contact.address}</p>
+                  <p>📧 {school.email}</p>
+                  <p>📞 {school.phone}</p>
+                  <p>📍 {school.address}</p>
                 </div>
               </div>
             </div>

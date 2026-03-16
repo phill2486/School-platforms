@@ -15,7 +15,7 @@ export default function Footer({ school }: { school: any }) {
     <footer 
       className="py-16 px-4 sm:px-6 lg:px-8 text-white"
       style={{ 
-        background: `linear-gradient(135deg, ${school.primaryColor} 0%, ${school.secondaryColor} 100%)` 
+        background: `linear-gradient(135deg, ${school.primary_color} 0%, ${school.secondary_color} 100%)` 
       }}
     >
       <div className="max-w-7xl mx-auto">
@@ -57,8 +57,8 @@ export default function Footer({ school }: { school: any }) {
           <div>
             <h3 className="text-2xl font-black mb-6">Contact</h3>
             <ul className="space-y-3 text-white/90">
-              <li>{school.contact.phone}</li>
-              <li className="text-sm">{school.contact.email}</li>
+              <li>{school.phone}</li>
+              <li className="text-sm">{school.email}</li>
             </ul>
           </div>
         </div>

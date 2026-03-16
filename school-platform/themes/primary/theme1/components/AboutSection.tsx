@@ -15,7 +15,7 @@ export default function AboutSection({ school }: { school: any }) {
           <h2 className="text-4xl font-bold text-gray-900 mb-4">About Our School</h2>
           <div 
             className="w-24 h-1 mx-auto rounded-full mb-8"
-            style={{ backgroundColor: school.primaryColor }}
+            style={{ backgroundColor: school.primary_color }}
           ></div>
           <p className="text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto">
             {school.about}

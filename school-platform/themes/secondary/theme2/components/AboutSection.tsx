@@ -1,4 +1,4 @@
-import { School } from "../../../../data/schools";
+import type { School } from "@/lib/db/validation";
 
 export default function AboutSection({ school }: { school: School }) {
   return (

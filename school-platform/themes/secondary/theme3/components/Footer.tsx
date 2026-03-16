@@ -12,7 +12,7 @@ export default function Footer({ school }: { school: any }) {
   return (
     <footer 
       className="py-12 px-4 sm:px-6 lg:px-8 text-white"
-      style={{ backgroundColor: school.primaryColor }}
+      style={{ backgroundColor: school.primary_color }}
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
@@ -40,9 +40,9 @@ export default function Footer({ school }: { school: any }) {
           <div>
             <h3 className="text-xl font-bold mb-4">Contact</h3>
             <ul className="space-y-2 text-white/90 text-sm">
-              <li>{school.contact.address}</li>
-              <li>{school.contact.phone}</li>
-              <li>{school.contact.email}</li>
+              <li>{school.address}</li>
+              <li>{school.phone}</li>
+              <li>{school.email}</li>
             </ul>
           </div>
         </div>

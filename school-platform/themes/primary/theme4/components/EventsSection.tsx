@@ -1,20 +1,23 @@
-import { getEventsData, normalizeEventData } from "@/lib/db/fetch-school-data";
+import type { Event } from "@/lib/db/validation";
+import { normalizeEventData } from "@/lib/db/fetch-school-data";
+
+interface EventsSectionProps {
+  school: {
+    id: string;
+    primary_color: string;
+  };
+  events: Event[];
+}
 
 /**
  * Primary Theme 4 - Events Section
  * 
  * PHASE 2 REFACTOR: Database Integration
  * 
- * Fetches events from database with fallback to static data.
- * Normalizes event data to handle both formats.
+ * Receives events data as a separate prop.
  * Renders events in a grid layout.
  */
-export default async function EventsSection({ school }: { school: any }) {
-  // Fetch events from database with fallback to static data
-  const eventsData = await getEventsData(school.id);
-  
-  // Use fetched data or fallback to school.events
-  const events = eventsData.length > 0 ? eventsData : (school.events || []);
+export default function EventsSection({ school, events }: EventsSectionProps) {
 
   return (
     <section id="events" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
@@ -30,7 +33,7 @@ export default async function EventsSection({ school }: { school: any }) {
           </div>
         </div>
         <div className="grid md:grid-cols-3 gap-8">
-          {events.map((event: any, index: number) => {
+          {events.map((event: Event, index: number) => {
             const normalizedEvent = normalizeEventData(event);
             return (
               <div 
@@ -39,7 +42,7 @@ export default async function EventsSection({ school }: { school: any }) {
               >
                 <div 
                   className="inline-block px-4 py-2 rounded-lg text-white text-sm font-semibold mb-4"
-                  style={{ backgroundColor: school.primaryColor }}
+                  style={{ backgroundColor: school.primary_color }}
                 >
                   {normalizedEvent.date}
                 </div>

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { School } from "../../../../data/schools";
+import type { School } from "@/lib/db/validation";
 
 export default function Footer({ school }: { school: School }) {
   return (
     <footer 
       className="py-12 px-4 sm:px-6 lg:px-8 text-white"
-      style={{ backgroundColor: school.primaryColor }}
+      style={{ backgroundColor: school.primary_color }}
     >
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
@@ -61,8 +61,8 @@ export default function Footer({ school }: { school: School }) {
           <div>
             <h3 className="text-xl font-bold mb-4">Contact</h3>
             <ul className="space-y-2 text-white/90">
-              <li>{school.contact.phone}</li>
-              <li className="text-sm">{school.contact.email}</li>
+              <li>{school.phone}</li>
+              <li className="text-sm">{school.email}</li>
             </ul>
           </div>
         </div>

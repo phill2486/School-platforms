@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { schools } from "../data/schools";
+import { SchoolRepository } from "../lib/db/repositories";
 
-export default function Home() {
-  const schoolList = Object.values(schools);
+export default async function Home() {
+  // Get all schools from database
+  const schoolList = await SchoolRepository.getAll();
   const nurserySchools = schoolList.filter(s => s.type === "nursery");
   const primarySchools = schoolList.filter(s => s.type === "primary");
   const secondarySchools = schoolList.filter(s => s.type === "secondary");
@@ -34,7 +35,7 @@ export default function Home() {
               >
                 <div 
                   className="h-32 flex items-center justify-center text-white text-6xl"
-                  style={{ backgroundColor: school.primaryColor }}
+                  style={{ backgroundColor: school.primary_color }}
                 >
                   {school.name.charAt(0)}
                 </div>
@@ -44,7 +45,7 @@ export default function Home() {
                   </h3>
                   <p className="text-gray-600 mb-2">{school.tagline}</p>
                   <p className="text-sm text-gray-500">📍 {school.city}</p>
-                  <p className="text-xs text-gray-400 mt-2">Theme: {school.theme}</p>
+                  <p className="text-xs text-gray-400 mt-2">Theme: {school.theme_id}</p>
                 </div>
               </Link>
             ))}
@@ -66,7 +67,7 @@ export default function Home() {
               >
                 <div 
                   className="h-32 flex items-center justify-center text-white text-6xl"
-                  style={{ backgroundColor: school.primaryColor }}
+                  style={{ backgroundColor: school.primary_color }}
                 >
                   {school.name.charAt(0)}
                 </div>
@@ -76,7 +77,7 @@ export default function Home() {
                   </h3>
                   <p className="text-gray-600 mb-2">{school.tagline}</p>
                   <p className="text-sm text-gray-500">📍 {school.city}</p>
-                  <p className="text-xs text-gray-400 mt-2">Theme: {school.theme}</p>
+                  <p className="text-xs text-gray-400 mt-2">Theme: {school.theme_id}</p>
                 </div>
               </Link>
             ))}
@@ -98,7 +99,7 @@ export default function Home() {
               >
                 <div 
                   className="h-32 flex items-center justify-center text-white text-6xl"
-                  style={{ backgroundColor: school.primaryColor }}
+                  style={{ backgroundColor: school.primary_color }}
                 >
                   {school.name.charAt(0)}
                 </div>
@@ -108,7 +109,7 @@ export default function Home() {
                   </h3>
                   <p className="text-gray-600 mb-2">{school.tagline}</p>
                   <p className="text-sm text-gray-500">📍 {school.city}</p>
-                  <p className="text-xs text-gray-400 mt-2">Theme: {school.theme}</p>
+                  <p className="text-xs text-gray-400 mt-2">Theme: {school.theme_id}</p>
                 </div>
               </Link>
             ))}

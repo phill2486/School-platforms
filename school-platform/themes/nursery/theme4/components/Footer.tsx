@@ -67,15 +67,15 @@ export default function Footer({ school }: { school: any }) {
             <ul className="space-y-3 text-white/90 font-semibold">
               <li className="flex items-center space-x-2">
                 <span>📍</span>
-                <span>{normalizedSchool.contact.address}</span>
+                <span>{normalizedSchool.address}</span>
               </li>
               <li className="flex items-center space-x-2">
                 <span>📱</span>
-                <span>{normalizedSchool.contact.phone}</span>
+                <span>{normalizedSchool.phone}</span>
               </li>
               <li className="flex items-center space-x-2">
                 <span>📧</span>
-                <span>{normalizedSchool.contact.email}</span>
+                <span>{normalizedSchool.email}</span>
               </li>
             </ul>
           </div>

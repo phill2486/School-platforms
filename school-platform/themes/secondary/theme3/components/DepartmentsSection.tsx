@@ -3,18 +3,23 @@
  * 
  * PHASE 2 REFACTOR: Database Integration
  * 
- * Uses getProgramsData for departments data (departments use programs data).
- * Supports both database and static data sources with normalization.
+ * Receives programs data as a separate prop.
+ * Renders departments using programs data.
  */
 
-import { getProgramsData, normalizeProgramData } from "../../../../lib/db/fetch-school-data";
+import type { Program } from "@/lib/db/validation";
+import { normalizeProgramData } from "../../../../lib/db/fetch-school-data";
 
-export default async function DepartmentsSection({ school }: { school: any }) {
-  // Fetch programs from database with fallback to static data
-  const programsData = await getProgramsData(school.id);
-  
-  // Use fetched data or fallback to school.programs
-  const programs = programsData.length > 0 ? programsData : (school.programs || []);
+interface DepartmentsProgramsSectionProps {
+  school: {
+    id: string;
+    primaryColor?: string;
+    primary_color?: string;
+  };
+  programs: Program[];
+}
+
+export default function DepartmentsSection({ school, programs }: DepartmentsProgramsSectionProps) {
 
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-indigo-50">
@@ -32,7 +37,7 @@ export default async function DepartmentsSection({ school }: { school: any }) {
           ></div>
         </div>
         <div className="space-y-6">
-          {programs.map((program, index) => {
+          {programs.map((program: Program, index: number) => {
             const normalizedProgram = normalizeProgramData(program);
             return (
               <div 

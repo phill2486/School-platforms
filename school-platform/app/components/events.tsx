@@ -1,6 +1,9 @@
-import { School } from "../../data/schools";
+import type { School } from "@/lib/db/validation";
+import { getEventsData } from "@/lib/db/fetch-school-data";
 
-export default function Events({ school }: { school: School }) {
+export default async function Events({ school }: { school: School }) {
+  const events = await getEventsData(school.id);
+  
   return (
     <section id="events" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-7xl mx-auto">
@@ -10,18 +13,18 @@ export default function Events({ school }: { school: School }) {
           </h2>
           <div 
             className="w-24 h-1 mx-auto rounded-full"
-            style={{ backgroundColor: school.primaryColor }}
+            style={{ backgroundColor: school.primary_color }}
           ></div>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {school.events.map((event, index) => (
+          {events.map((event, index) => (
             <div 
               key={index}
               className="bg-gradient-to-br from-gray-50 to-white p-8 rounded-xl border-2 border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-xl"
             >
               <div 
                 className="inline-block px-4 py-2 rounded-lg text-white text-sm font-semibold mb-4"
-                style={{ backgroundColor: school.primaryColor }}
+                style={{ backgroundColor: school.primary_color }}
               >
                 {event.date}
               </div>

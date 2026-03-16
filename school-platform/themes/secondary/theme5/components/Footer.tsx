@@ -39,8 +39,8 @@ export default function Footer({ school }: { school: any }) {
           <div>
             <h3 className="text-xl font-bold mb-4">Contact</h3>
             <ul className="space-y-3 text-white/90">
-              <li>{school.contact.phone}</li>
-              <li className="text-sm">{school.contact.email}</li>
+              <li>{school.phone}</li>
+              <li className="text-sm">{school.email}</li>
             </ul>
           </div>
         </div>

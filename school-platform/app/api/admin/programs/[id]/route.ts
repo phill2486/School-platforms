@@ -1,8 +1,7 @@
 /**
- * Individual Program API Routes
+ * Program Item API Routes
  * 
- * Handles operations on specific programs (GET, PUT, DELETE)
- * with proper authentication and school context validation.
+ * Handles individual program operations
  */
 
 import { NextRequest, NextResponse } from "next/server";
@@ -11,50 +10,8 @@ import { ProgramRepository } from "@/lib/db/repositories";
 import { UpdateProgramSchema } from "@/lib/db/validation";
 
 /**
- * GET /api/admin/programs/[id]
- * Get a specific program by ID
- */
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  return withPermission("MANAGE_PROGRAMS", async (user) => {
-    try {
-      const { id } = await params;
-      const program = await ProgramRepository.getById(id);
-      
-      if (!program) {
-        return NextResponse.json(
-          { error: "Program not found" },
-          { status: 404 }
-        );
-      }
-      
-      // Verify school context
-      await requireSchoolContext(program.school_id);
-      
-      return NextResponse.json({ program });
-    } catch (error) {
-      console.error("Error fetching program:", error);
-      
-      if (error instanceof Error && error.message.includes("Access denied")) {
-        return NextResponse.json(
-          { error: "Access denied" },
-          { status: 403 }
-        );
-      }
-      
-      return NextResponse.json(
-        { error: "Failed to fetch program" },
-        { status: 500 }
-      );
-    }
-  });
-}
-
-/**
  * PUT /api/admin/programs/[id]
- * Update a specific program
+ * Update program
  */
 export async function PUT(
   request: NextRequest,
@@ -65,7 +22,7 @@ export async function PUT(
       const { id } = await params;
       const body = await request.json();
       
-      // Get existing program to verify ownership
+      // Get existing program to verify school ownership
       const existingProgram = await ProgramRepository.getById(id);
       if (!existingProgram) {
         return NextResponse.json(
@@ -125,7 +82,7 @@ export async function PUT(
 
 /**
  * DELETE /api/admin/programs/[id]
- * Delete a specific program
+ * Delete program
  */
 export async function DELETE(
   request: NextRequest,
@@ -135,7 +92,7 @@ export async function DELETE(
     try {
       const { id } = await params;
       
-      // Get existing program to verify ownership
+      // Get existing program to verify school ownership
       const existingProgram = await ProgramRepository.getById(id);
       if (!existingProgram) {
         return NextResponse.json(
@@ -146,14 +103,6 @@ export async function DELETE(
       
       // Verify school context
       await requireSchoolContext(existingProgram.school_id);
-      
-      // Only school_admin and super_admin can delete programs
-      if (!["super_admin", "school_admin"].includes(user.role)) {
-        return NextResponse.json(
-          { error: "Insufficient permissions to delete programs" },
-          { status: 403 }
-        );
-      }
       
       // Delete program
       const deletedRows = await ProgramRepository.delete(id);
@@ -166,7 +115,7 @@ export async function DELETE(
       }
       
       return NextResponse.json({ 
-        message: "Program deleted successfully" 
+        message: "Program deleted successfully"
       });
       
     } catch (error) {

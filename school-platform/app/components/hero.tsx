@@ -1,11 +1,11 @@
-import { School } from "../../data/schools";
+import type { School } from "@/lib/db/validation";
 
 export default function Hero({ school }: { school: School }) {
   return (
     <section 
       className="relative py-32 md:py-40 px-4 sm:px-6 lg:px-8 overflow-hidden"
       style={{ 
-        background: `linear-gradient(135deg, ${school.primaryColor} 0%, ${school.secondaryColor} 100%)` 
+        background: `linear-gradient(135deg, ${school.primary_color} 0%, ${school.secondary_color} 100%)` 
       }}
     >
       <div className="absolute inset-0 bg-black/10"></div>

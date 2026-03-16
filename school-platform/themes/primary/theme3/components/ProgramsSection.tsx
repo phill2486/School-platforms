@@ -1,24 +1,23 @@
-import { getProgramsData, normalizeProgramData } from "@/lib/db/fetch-school-data";
+import type { Program } from "@/lib/db/validation";
+import { normalizeProgramData } from "@/lib/db/fetch-school-data";
+
+interface ProgramsSectionProps {
+  school: {
+    id: string;
+    primary_color: string;
+  };
+  programs: Program[];
+}
 
 /**
  * Primary Theme 3 - Programs Section
  * 
  * PHASE 2 REFACTOR: Database Integration
  * 
- * Fetches programs from database with fallback to static data.
- * Normalizes program data to handle both formats.
+ * Receives programs data as a separate prop.
  * Renders programs in a grid layout.
  */
-export default async function ProgramsSection({ school }: { school: any }) {
-  // Fetch programs from database with fallback to static data
-  const programsData = await getProgramsData(school.id);
-  
-  // Normalize programs to handle both database and static formats
-  const programs = programsData.map(normalizeProgramData);
-
-  // Normalize school colors (handle both formats)
-  const primaryColor = school.primary_color || school.primaryColor;
-
+export default function ProgramsSection({ school, programs }: ProgramsSectionProps) {
   return (
     <section id="programs" className="py-20 px-4 sm:px-6 lg:px-8 bg-purple-50">
       <div className="max-w-7xl mx-auto">
@@ -31,34 +30,37 @@ export default async function ProgramsSection({ school }: { school: any }) {
           </h2>
           <div 
             className="w-24 h-1 mx-auto rounded-full"
-            style={{ backgroundColor: primaryColor }}
+            style={{ backgroundColor: school.primary_color }}
           ></div>
         </div>
         <div className="space-y-6">
-          {programs.map((program: any, index: number) => (
-            <div 
-              key={index}
-              className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border-l-8"
-              style={{ borderColor: primaryColor }}
-            >
-              <div className="flex items-center space-x-6">
-                <div 
-                  className="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg flex-shrink-0"
-                  style={{ backgroundColor: primaryColor }}
-                >
-                  {index + 1}
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                    {program.title}
-                  </h3>
-                  <p className="text-gray-600 text-lg">
-                    {program.description}
-                  </p>
+          {programs.map((program: Program, index: number) => {
+            const normalizedProgram = normalizeProgramData(program);
+            return (
+              <div 
+                key={index}
+                className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all border-l-8"
+                style={{ borderColor: school.primary_color }}
+              >
+                <div className="flex items-center space-x-6">
+                  <div 
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg flex-shrink-0"
+                    style={{ backgroundColor: school.primary_color }}
+                  >
+                    {index + 1}
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                      {normalizedProgram.title}
+                    </h3>
+                    <p className="text-gray-600 text-lg">
+                      {normalizedProgram.description}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

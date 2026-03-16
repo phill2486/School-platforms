@@ -3,18 +3,27 @@
  * 
  * PHASE 2 REFACTOR: Database Integration
  * 
- * Uses getGalleryData and normalizeGalleryData for gallery data.
- * Supports both database and static data sources with normalization.
+ * Receives gallery data as a separate prop.
+ * Renders gallery with theme-specific styling.
  */
 
-import { getGalleryData, normalizeGalleryData } from "../../../../lib/db/fetch-school-data";
+interface GalleryItem {
+  url: string;
+  caption: string;
+}
 
-export default async function GallerySection({ school }: { school: any }) {
-  // Fetch gallery from database with fallback to static data
-  const galleryData = await getGalleryData(school.id);
-  
-  // Normalize gallery to handle both database and static formats
-  const gallery = normalizeGalleryData(galleryData);
+interface GallerySectionProps {
+  school: {
+    id: string;
+    primaryColor?: string;
+    primary_color?: string;
+    secondaryColor?: string;
+    secondary_color?: string;
+  };
+  gallery: GalleryItem[];
+}
+
+export default function GallerySection({ school, gallery }: GallerySectionProps) {
 
   return (
     <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
@@ -30,7 +39,7 @@ export default async function GallerySection({ school }: { school: any }) {
           </div>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-          {gallery.map((item, index) => (
+          {gallery.map((item: GalleryItem, index: number) => (
             <div 
               key={index}
               className="group relative aspect-square rounded-[2rem] overflow-hidden shadow-xl hover:shadow-2xl transition-all"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { School } from "../../../../data/schools";
+import type { School } from "@/lib/db/validation";
 
 export default function AdmissionsSection({ school }: { school: School }) {
   return (
@@ -9,7 +9,7 @@ export default function AdmissionsSection({ school }: { school: School }) {
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Admissions</h2>
           <div 
             className="w-24 h-1 mx-auto rounded-full mb-8"
-            style={{ backgroundColor: school.primaryColor }}
+            style={{ backgroundColor: school.primary_color }}
           ></div>
         </div>
         <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-12 shadow-lg">
@@ -21,7 +21,7 @@ export default function AdmissionsSection({ school }: { school: School }) {
             <Link 
               href={`/${school.id}/contact`}
               className="inline-block px-10 py-4 text-white rounded-lg font-semibold hover:shadow-xl transition"
-              style={{ backgroundColor: school.primaryColor }}
+              style={{ backgroundColor: school.primary_color }}
             >
               Contact Admissions Office
             </Link>

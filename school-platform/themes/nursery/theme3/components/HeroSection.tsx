@@ -19,7 +19,7 @@ export default function HeroSection({ school }: { school: any }) {
         <div 
           className="rounded-[3rem] p-12 md:p-20 text-center shadow-2xl"
           style={{ 
-            background: `linear-gradient(135deg, ${normalized.primaryColor} 0%, ${normalized.secondaryColor} 100%)` 
+            background: `linear-gradient(135deg, ${normalized.primary_color} 0%, ${normalized.secondary_color} 100%)` 
           }}
         >
           <div className="inline-flex items-center space-x-2 bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full mb-6">

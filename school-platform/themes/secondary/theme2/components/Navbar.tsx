@@ -32,7 +32,7 @@ export default function Navbar({ school }: { school: any }) {
           <Link href={`/${school.id}`} className="flex items-center space-x-3">
             <div 
               className="w-10 h-10 sm:w-14 sm:h-14 bg-white rounded-lg flex items-center justify-center shadow-xl"
-              style={{ color: school.primaryColor }}
+              style={{ color: school.primary_color }}
             >
               <span className="text-lg sm:text-2xl font-bold">{school.name.charAt(0)}</span>
             </div>

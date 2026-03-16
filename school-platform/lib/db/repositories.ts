@@ -166,7 +166,7 @@ export const ProgramRepository = {
    */
   async getBySchoolId(schoolId: string): Promise<Program[]> {
     return query<Program>(
-      "SELECT * FROM programs WHERE school_id = ? ORDER BY `order` ASC",
+      "SELECT * FROM programs WHERE school_id = ? ORDER BY id ASC",
       [schoolId]
     );
   },
@@ -240,7 +240,7 @@ export const EventRepository = {
    */
   async getBySchoolId(schoolId: string): Promise<Event[]> {
     return query<Event>(
-      "SELECT * FROM events WHERE school_id = ? ORDER BY `order` ASC",
+      "SELECT * FROM events WHERE school_id = ? ORDER BY id ASC",
       [schoolId]
     );
   },
@@ -310,6 +310,21 @@ export const EventRepository = {
 // ============================================================================
 
 export const GalleryRepository = {
+    /**
+     * Get signed Cloudinary URL for a gallery image
+     */
+    getSignedUrl(publicId: string) {
+      const { getSignedUrl } = require('./cloudinary');
+      return getSignedUrl(publicId);
+    },
+
+    /**
+     * Delete file from Cloudinary
+     */
+    async deleteCloudinaryFile(publicId: string) {
+      const { deleteCloudinaryFile } = require('./cloudinary');
+      return await deleteCloudinaryFile(publicId);
+    },
   /**
    * Get gallery for a school
    */
@@ -538,13 +553,41 @@ export const ContactRepository = {
 
 export const UserRepository = {
   /**
-   * Get all users for a school
+   * Get all users (with pagination and filtering)
    */
-  async getBySchoolId(schoolId: string): Promise<User[]> {
-    return query<User>(
-      "SELECT * FROM users WHERE school_id = ? AND is_active = TRUE ORDER BY name ASC",
-      [schoolId]
-    );
+  async getAll(page: number = 1, pageSize: number = 20, role?: string): Promise<User[]> {
+    const offset = (page - 1) * pageSize;
+    let sql = "SELECT * FROM users WHERE is_active = TRUE";
+    const params: any[] = [];
+    
+    if (role) {
+      sql += " AND role = ?";
+      params.push(role);
+    }
+    
+    sql += " ORDER BY name ASC LIMIT ? OFFSET ?";
+    params.push(pageSize, offset);
+    
+    return query<User>(sql, params);
+  },
+
+  /**
+   * Get all users for a school (with pagination and filtering)
+   */
+  async getBySchoolId(schoolId: string, page: number = 1, pageSize: number = 20, role?: string): Promise<User[]> {
+    const offset = (page - 1) * pageSize;
+    let sql = "SELECT * FROM users WHERE school_id = ? AND is_active = TRUE";
+    const params: any[] = [schoolId];
+    
+    if (role) {
+      sql += " AND role = ?";
+      params.push(role);
+    }
+    
+    sql += " ORDER BY name ASC LIMIT ? OFFSET ?";
+    params.push(pageSize, offset);
+    
+    return query<User>(sql, params);
   },
 
   /**

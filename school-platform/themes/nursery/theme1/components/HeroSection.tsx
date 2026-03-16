@@ -18,7 +18,7 @@ export default function HeroSection({ school }: { school: any }) {
     <section 
       className="relative py-24 md:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden"
       style={{ 
-        background: `linear-gradient(135deg, ${normalized.primaryColor} 0%, ${normalized.secondaryColor} 100%)` 
+        background: `linear-gradient(135deg, ${normalized.primary_color} 0%, ${normalized.secondary_color} 100%)` 
       }}
     >
       <div className="absolute inset-0 opacity-10">

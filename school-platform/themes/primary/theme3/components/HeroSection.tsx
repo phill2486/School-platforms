@@ -14,7 +14,7 @@ export default function HeroSection({ school }: { school: any }) {
         <div 
           className="rounded-3xl p-16 text-center shadow-2xl"
           style={{ 
-            background: `linear-gradient(135deg, ${school.primaryColor} 0%, ${school.secondaryColor} 100%)` 
+            background: `linear-gradient(135deg, ${school.primary_color} 0%, ${school.secondary_color} 100%)` 
           }}
         >
           <h1 className="text-6xl font-bold text-white mb-6">

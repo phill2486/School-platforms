@@ -18,16 +18,21 @@
     "dev:fast:ps": "powershell -ExecutionPolicy Bypass -File scripts\\dev-fast.ps1",
     "dev:fast:memory": "cross-env NODE_OPTIONS=\"--max-old-space-size=4096\" next dev --turbo",
     "dev:safe:memory": "cross-env NODE_OPTIONS=\"--max-old-space-size=4096\" next dev",
+    "dev:windows:cmd": "scripts\\dev-windows.bat",
+    "dev:windows:ps": "powershell -ExecutionPolicy Bypass -File scripts\\dev-windows.ps1",
     "build:analyze": "cross-env ANALYZE=true npm run build",
     "build:fast": "next build",
     "build:fast:memory": "cross-env NODE_OPTIONS=\"--max-old-space-size=4096\" next build",
     "clean": "node scripts/clean-cache.js",
     "clean:turbo": "node scripts/clean-turbo.js",
-    "optimize": "node scripts/optimize-build.js"
+    "optimize": "node scripts/optimize-build.js",
+    "fix-turbo": "node scripts/fix-turbo-corruption.js",
+    "test-admin": "node scripts/test-admin-routing.js"
   },
   "dependencies": {
     "@types/bcryptjs": "^2.4.6",
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.9.0",
     "mysql2": "^3.19.1",
     "next": "16.1.6",
     "next-auth": "^4.24.13",

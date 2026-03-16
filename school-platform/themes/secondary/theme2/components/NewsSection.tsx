@@ -1,6 +1,11 @@
-import { School } from "../../../../data/schools";
+import type { School, Event } from "@/lib/db/validation";
 
-export default function NewsSection({ school }: { school: School }) {
+interface NewsEventsSectionProps {
+  school: School;
+  events: Event[];
+}
+
+export default function NewsSection({ school, events }: NewsEventsSectionProps) {
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-7xl mx-auto">
@@ -13,7 +18,7 @@ export default function NewsSection({ school }: { school: School }) {
           </h2>
         </div>
         <div className="space-y-6">
-          {school.events.map((event, index) => (
+          {events.map((event: Event, index: number) => (
             <div 
               key={index}
               className="bg-white p-8 rounded-2xl shadow-md hover:shadow-lg transition-all"
@@ -29,7 +34,7 @@ export default function NewsSection({ school }: { school: School }) {
                 </div>
                 <div 
                   className="px-6 py-3 rounded-lg text-white font-semibold text-center md:ml-6"
-                  style={{ backgroundColor: school.primaryColor }}
+                  style={{ backgroundColor: school.primary_color }}
                 >
                   {event.date}
                 </div>

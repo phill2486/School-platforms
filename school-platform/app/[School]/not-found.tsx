@@ -4,7 +4,7 @@ import Link from "next/link";
  * Custom 404 Page for Invalid School Routes
  * 
  * Displayed when:
- * - School ID doesn't exist in schools.ts
+ * - School ID doesn't exist in the database
  * - User navigates to non-existent school URL
  */
 export default function NotFound() {

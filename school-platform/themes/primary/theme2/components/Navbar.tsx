@@ -32,7 +32,7 @@ export default function Navbar({ school }: { school: any }) {
             <div className="w-10 h-10 sm:w-14 sm:h-14 bg-white rounded-lg flex items-center justify-center shadow-xl">
               <span 
                 className="text-lg sm:text-2xl font-bold"
-                style={{ color: normalizedSchool.primaryColor }}
+                style={{ color: normalizedSchool.primary_color }}
               >
                 {normalizedSchool.name.charAt(0)}
               </span>

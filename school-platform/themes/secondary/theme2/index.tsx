@@ -1,4 +1,4 @@
-import { normalizeSchoolData } from "@/lib/db/fetch-school-data";
+import { normalizeSchoolData, getGalleryData, getEventsData, normalizeGalleryData } from "@/lib/db/fetch-school-data";
 import Layout from "./components/Layout";
 import HeroSection from "./components/HeroSection";
 import AboutSection from "./components/AboutSection";
@@ -15,11 +15,21 @@ import ContactSection from "./components/ContactSection";
  * 
  * Receives school data from database or static fallback.
  * Normalizes data to handle both formats (database snake_case and static camelCase).
- * Passes normalized data to child components.
+ * Fetches additional data (gallery, events) separately and passes as props.
  */
-export default function SecondaryTheme2({ school }: { school: any }) {
+export default async function SecondaryTheme2({ school }: { school: any }) {
   // Normalize school data to handle both database and static formats
   const normalizedSchool = normalizeSchoolData(school);
+
+  // Fetch additional data separately
+  const galleryData = await getGalleryData(school.id);
+  const eventsData = await getEventsData(school.id);
+  
+  // Normalize gallery data
+  const gallery = normalizeGalleryData(galleryData);
+  
+  // Use fetched events or fallback to normalized school events
+  const events = eventsData.length > 0 ? eventsData : (normalizedSchool.events || []);
 
   return (
     <Layout school={normalizedSchool}>
@@ -27,8 +37,8 @@ export default function SecondaryTheme2({ school }: { school: any }) {
       <AboutSection school={normalizedSchool} />
       <DepartmentsSection school={normalizedSchool} />
       <AdmissionsSection school={normalizedSchool} />
-      <NewsSection school={normalizedSchool} />
-      <GallerySection school={normalizedSchool} />
+      <NewsSection school={normalizedSchool} events={events} />
+      <GallerySection school={normalizedSchool} gallery={gallery} />
       <ContactSection school={normalizedSchool} />
     </Layout>
   );
